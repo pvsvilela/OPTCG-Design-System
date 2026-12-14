@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPTCG // DESIGN SYSTEM · Tokens, Acessibilidade & Componentes</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   OPTCG TRACKER · DESIGN SYSTEM TOKENS (FONTE DE VERDADE)
+   Estética: Cyberpunk Contido · Proporção 70 / 22 / 8
+   ========================================================================== */
+:root {
+  /* 1. PRIMITIVAS — Space Black (~70%) */
+  --ds-black-950: #0A0C10;
+  --ds-black-900: #0D1016;
+  --ds-black-850: #12151C;
+  --ds-black-800: #181C26;
+  --ds-black-glass: rgba(18, 21, 28, 0.78);
+
+  /* 1. PRIMITIVAS — Mellow White (~22%) */
+  --ds-white-100: #ECEEF2;
+  --ds-white-400: #9BA3B0;
+  --ds-white-600: #727A88;
+  --ds-white-a28: rgba(236, 238, 242, 0.28);
+  --ds-white-a14: rgba(236, 238, 242, 0.14);
+  --ds-white-a08: rgba(236, 238, 242, 0.08);
+  --ds-white-a04: rgba(236, 238, 242, 0.04);
+
+  /* 1. PRIMITIVAS — Burnt Orange (<= 8% · estritamente funcional) */
+  --ds-orange-500: #C2571B;
+  --ds-orange-400: #D96827;
+  --ds-orange-glow: rgba(194, 87, 27, 0.28);
+  --ds-orange-tint: rgba(194, 87, 27, 0.12);
+
+  /* 2. TOKENS SEMÂNTICOS */
+  --color-bg-void: var(--ds-black-950);
+  --color-bg-input: var(--ds-black-900);
+  --color-bg-surface: var(--ds-black-850);
+  --color-bg-elevated: var(--ds-black-800);
+  --color-bg-glass: var(--ds-black-glass);
+
+  --color-text-primary: var(--ds-white-100);
+  --color-text-secondary: var(--ds-white-400);
+  --color-text-muted: var(--ds-white-600);
+
+  --color-border-strong: var(--ds-white-a28);
+  --color-border-hairline: var(--ds-white-a14);
+  --color-border-subtle: var(--ds-white-a08);
+
+  --color-accent-default: var(--ds-orange-500);
+  --color-accent-hover: var(--ds-orange-400);
+  --color-accent-glow: var(--ds-orange-glow);
+  --color-accent-tint: var(--ds-orange-tint);
+
+  /* 3. TIPOGRAFIA */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* 4. FORMA E ESPAÇAMENTO */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg-void);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+}
+
+body {
+  background-color: var(--color-bg-void);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grade técnica de fundo (< 4% opacidade) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(236, 238, 242, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 238, 242, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono-tab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Superfícies do Design System */
+.ds-glass {
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.ds-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.ds-card-warn {
+  background: linear-gradient(180deg, rgba(194, 87, 27, 0.08) 0%, var(--color-bg-surface) 100%);
+  border: 1px dashed var(--color-accent-default);
+  border-radius: var(--radius-md);
+}
+
+.ds-hatched {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(236, 238, 242, 0.02) 0px,
+    rgba(236, 238, 242, 0.02) 6px,
+    rgba(236, 238, 242, 0.09) 6px,
+    rgba(236, 238, 242, 0.09) 7px
+  );
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+/* Botões Canônicos */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: all 150ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ds-btn:focus-visible {
+  outline: 2px solid var(--color-accent-default);
+  outline-offset: 2px;
+}
+.ds-btn-md { padding: 10px 16px; font-size: 13px; }
+.ds-btn-sm { padding: 6px 11px; font-size: 12px; }
+.ds-btn-lg { padding: 13px 22px; font-size: 14px; }
+
+.ds-btn-primary {
+  background: var(--color-accent-default);
+  color: var(--color-text-primary);
+  box-shadow: 0 0 18px var(--color-accent-glow);
+}
+.ds-btn-primary:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+.ds-btn-primary:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ds-btn-secondary {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-hairline);
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+.ds-btn-secondary:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-elevated);
+}
+
+.ds-btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+.ds-btn-ghost:hover {
+  color: var(--color-text-primary);
+  background: rgba(236, 238, 242, 0.05);
+}
+
+.ds-btn-danger {
+  background: var(--color-accent-tint);
+  border: 1px dashed var(--color-accent-default);
+  color: var(--color-text-primary);
+}
+.ds-btn-danger:hover {
+  background: rgba(194, 87, 27, 0.22);
+}
+
+/* Badges & Pills */
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--color-border-hairline);
+  background: rgba(236, 238, 242, 0.04);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+.ds-badge-solid {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+  background: rgba(236, 238, 242, 0.08);
+}
+.ds-badge-warn {
+  border: 1px dashed var(--color-accent-default);
+  background: var(--color-accent-tint);
+  color: var(--color-text-primary);
+}
+
+/* Resultado de Partida (Sem Verde/Vermelho) */
+.ds-res {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+.ds-res-win {
+  color: var(--color-text-primary);
+  background: rgba(236, 238, 242, 0.09);
+  border: 1px solid var(--color-border-strong);
+}
+.ds-res-loss {
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid var(--color-border-subtle);
+}
+
+/* Inputs e Chips */
+.ds-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-hairline);
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+  font-size: 13px;
+}
+.ds-input:focus {
+  outline: none;
+  border-color: var(--color-accent-default);
+  box-shadow: 0 0 0 3px var(--color-accent-tint);
+}
+
+.ds-chip {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-hairline);
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 150ms ease;
+}
+.ds-chip[aria-pressed="true"] {
+  border-color: var(--color-accent-default);
+  background: var(--color-accent-tint);
+  color: var(--color-text-primary);
+}
+
+/* Skeleton Pulse */
+@keyframes dsPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+.ds-skeleton {
+  background: rgba(236, 238, 242, 0.09);
+  border-radius: var(--radius-sm);
+  animation: dsPulse 1.5s ease-in-out infinite;
+}
+
+/* Sidebar Link */
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  border: 1px solid transparent;
+  transition: all 150ms ease;
+}
+.nav-link:hover {
+  color: var(--color-text-primary);
+  background: rgba(236, 238, 242, 0.04);
+}
+.nav-link.active {
+  color: var(--color-text-primary);
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border-hairline);
+}
+.nav-link.active .nav-idx {
+  color: var(--color-accent-hover);
+}
+
+/* Snackbar */
+.ds-snackbar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(18px);
+  z-index: 90;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-strong);
+  border-left: 3px solid var(--color-accent-default);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 260px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.ds-snackbar.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+/* Heatmap */
+.hm-cell {
+  height: 34px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+</style>
+</head>
+<body class="relative">
+
+<!-- LAYOUT PRINCIPAL: SIDEBAR FIXA (DESKTOP) + HEADER MÓVEL + CONTEÚDO -->
+<div class="relative z-10 flex flex-col lg:flex-row min-h-screen">
+
+  <!-- SIDEBAR DE DOCUMENTAÇÃO -->
+  <aside class="lg:w-64 lg:flex-none lg:sticky lg:top-0 lg:h-screen border-b lg:border-b-0 lg:border-r border-[rgba(236,238,242,0.12)] bg-[rgba(12,15,21,0.92)] backdrop-blur-md p-4 lg:p-5 flex flex-col gap-4 z-30">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="font-display font-bold text-base tracking-wider flex items-center gap-1">
+          <span>OPTCG</span><span class="font-mono-tab text-[#C2571B]">//</span><span>DS</span>
+        </div>
+        <div class="font-mono-tab text-[11px] text-[#9BA3B0]">Design System · v1.0</div>
+      </div>
+      <span class="ds-badge ds-badge-warn">70/22/8</span>
+    </div>
+
+    <nav class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0" id="dsNav" aria-label="Seções do Design System">
+      <a href="#principios" class="nav-link active shrink-0"><span>Princípios &amp; 70/22/8</span><span class="nav-idx font-mono-tab text-[10px]">01</span></a>
+      <a href="#cores" class="nav-link shrink-0"><span>Cores &amp; WCAG</span><span class="nav-idx font-mono-tab text-[10px]">02</span></a>
+      <a href="#tipografia" class="nav-link shrink-0"><span>Tipografia</span><span class="nav-idx font-mono-tab text-[10px]">03</span></a>
+      <a href="#espacamento" class="nav-link shrink-0"><span>Espaço &amp; Superfícies</span><span class="nav-idx font-mono-tab text-[10px]">04</span></a>
+      <a href="#componentes" class="nav-link shrink-0"><span>Componentes</span><span class="nav-idx font-mono-tab text-[10px]">05</span></a>
+      <a href="#estados" class="nav-link shrink-0"><span>Estados Transversais</span><span class="nav-idx font-mono-tab text-[10px]">06</span></a>
+      <a href="#exportacao" class="nav-link shrink-0"><span>Exportar CSS / JSON</span><span class="nav-idx font-mono-tab text-[10px]">07</span></a>
+    </nav>
+
+    <div class="hidden lg:flex flex-col gap-2 mt-auto pt-4 border-t border-[rgba(236,238,242,0.08)]">
+      <div class="font-mono-tab text-[10px] text-[#727A88] uppercase tracking-wider">Regras Inegociáveis</div>
+      <div class="text-xs text-[#9BA3B0] leading-relaxed">
+        • Sem verde/vermelho semântico<br>
+        • Laranja em texto só ≥ 18px<br>
+        • <span class="font-mono-tab text-[#ECEEF2]">tabular-nums</span> em todo dado
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 min-w-0 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 pb-24 flex flex-col gap-14">
+
+    <!-- ====================================================================
+         01. VISÃO GERAL & PROPORÇÃO 70 / 22 / 8
+         ==================================================================== -->
+    <section id="principios" class="scroll-mt-8 flex flex-col gap-6">
+      <div class="ds-glass p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-[2px]" style="background:linear-gradient(90deg,#C2571B 0%, rgba(194,87,27,0) 70%);"></div>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="ds-badge ds-badge-solid mb-3">DOCUMENTAÇÃO VIVA · CYBERPUNK CONTIDO</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">OPTCG Tracker Design System</h1>
+            <p class="text-sm text-[#9BA3B0] max-w-2xl mt-2">
+              Linguagem visual editorial e técnica para um diário de performance competitiva em One Piece TCG. Projetada para leitura rápida sob luz de loja, uso offline-first e honestidade estatística.
+            </p>
+          </div>
+          <a href="#exportacao" class="ds-btn ds-btn-primary ds-btn-md">Exportar Tokens</a>
+        </div>
+
+        <!-- Barra de Proporção 70 / 22 / 8 -->
+        <div class="mt-7 pt-6 border-t border-[rgba(236,238,242,0.08)]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono-tab text-[11px] uppercase tracking-wider text-[#9BA3B0]">Disciplina de Proporção da Paleta</span>
+            <span class="font-mono-tab text-[11px] text-[#ECEEF2]">70% / 22% / 8%</span>
+          </div>
+          <div class="w-full h-7 rounded-md overflow-hidden flex border border-[rgba(236,238,242,0.18)]">
+            <div class="bg-[#0A0C10] flex items-center px-3 font-mono-tab text-[11px] text-[#9BA3B0]" style="width:70%;">Space Black · 70%</div>
+            <div class="bg-[#ECEEF2] flex items-center justify-center font-mono-tab text-[11px] text-[#0A0C10] font-semibold" style="width:22%;">White · 22%</div>
+            <div class="bg-[#C2571B] flex items-center justify-center font-mono-tab text-[11px] text-[#ECEEF2] font-semibold" style="width:8%;">8%</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+            <div class="ds-card p-3.5">
+              <div class="font-display font-semibold text-sm">Space Black (~70%)</div>
+              <p class="text-xs text-[#9BA3B0] mt-1">Faz o trabalho de arquitetura e profundidade, reduzindo fadiga ocular em torneios de 8 rodadas.</p>
+            </div>
+            <div class="ds-card p-3.5">
+              <div class="font-display font-semibold text-sm">Mellow White (~22%)</div>
+              <p class="text-xs text-[#9BA3B0] mt-1">Tipografia de alto contraste (17,6:1) e bordas hairline de 1px que separam camadas sem sombras pesadas.</p>
+            </div>
+            <div class="ds-card p-3.5">
+              <div class="font-display font-semibold text-sm">Burnt Orange (≤ 8%)</div>
+              <p class="text-xs text-[#9BA3B0] mt-1">Estritamente funcional: ação primária, progresso e alertas tracejados. Nunca usado como glow em texto.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pilares de Decisão -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="ds-card p-4">
+          <div class="font-mono-tab text-[11px] text-[#9BA3B0]">REGRA 01</div>
+          <div class="font-display font-semibold mt-1">Sem Verde / Vermelho</div>
+          <p class="text-xs text-[#9BA3B0] mt-1">Vitória usa branco suave + <span class="font-mono-tab text-[#ECEEF2]">▲</span>; derrota usa cinza neutro + <span class="font-mono-tab text-[#ECEEF2]">▼</span>. Acessível para daltonismo por padrão.</p>
+        </div>
+        <div class="ds-card p-4">
+          <div class="font-mono-tab text-[11px] text-[#9BA3B0]">REGRA 02</div>
+          <div class="font-display font-semibold mt-1">Hachura ≠ Negativo</div>
+          <p class="text-xs text-[#9BA3B0] mt-1">Amostra insuficiente nunca mostra percentual nem célula vazia chapada: sempre hachura diagonal + contagem.</p>
+        </div>
+        <div class="ds-card p-4">
+          <div class="font-mono-tab text-[11px] text-[#9BA3B0]">REGRA 03</div>
+          <div class="font-display font-semibold mt-1">Alvo de Toque ≥ 44px</div>
+          <p class="text-xs text-[#9BA3B0] mt-1">Botões críticos do fluxo de registro (&lt; 30s) mantêm área confortável para uso com uma mão na mesa da loja.</p>
+        </div>
+        <div class="ds-card p-4">
+          <div class="font-mono-tab text-[11px] text-[#9BA3B0]">REGRA 04</div>
+          <div class="font-display font-semibold mt-1">2 Camadas de Tokens</div>
+          <p class="text-xs text-[#9BA3B0] mt-1">Componentes consomem apenas tokens semânticos (<span class="font-mono-tab text-[#ECEEF2]">--color-*</span>), jamais valores hexadecimais diretos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02. CORES (PRIMITIVAS, SEMÂNTICOS & AUDITORIA WCAG)
+         ==================================================================== -->
+    <section id="cores" class="scroll-mt-8 flex flex-col gap-6">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="font-mono-tab text-[11px] text-[#9BA3B0]">02 // SISTEMA CROMÁTICO</span>
+          <h2 class="font-display text-2xl font-bold mt-1">Paleta Primitiva, Semânticos &amp; Contraste WCAG</h2>
+        </div>
+        <span class="font-mono-tab text-xs text-[#9BA3B0]">Clique em qualquer swatch para copiar o valor</span>
+      </div>
+
+      <!-- Swatches Primitivos -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3" id="swatchGrid"></div>
+
+      <!-- Tabela de Tokens Semânticos + Auditoria WCAG -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="ds-glass p-5 lg:col-span-7 overflow-x-auto">
+          <h3 class="font-display font-semibold text-base mb-3">Mapeamento de Tokens Semânticos</h3>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[rgba(236,238,242,0.12)] font-mono-tab text-[10px] uppercase text-[#9BA3B0]">
+                <th class="py-2 pr-3">Token Semântico</th>
+                <th class="py-2 pr-3">Primitiva</th>
+                <th class="py-2">Uso Canônico</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[rgba(236,238,242,0.06)]" id="semanticTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="ds-glass p-5 lg:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-semibold text-base">Auditoria de Contraste (WCAG)</h3>
+            <span class="ds-badge ds-badge-solid">sobre #0A0C10</span>
+          </div>
+          <div class="flex flex-col gap-2.5" id="wcagList"></div>
+          <div class="ds-card-warn p-3 mt-auto text-xs text-[#ECEEF2]">
+            <strong class="font-mono-tab text-[11px] block mb-1">RESSALVA DE HANDOFF · #C2571B</strong>
+            Contraste de <span class="font-mono-tab font-semibold">4.4:1</span> sobre Space Black. Aprovado em AA para texto grande (≥ 18px semibold), ícones, bordas e preenchimentos. Proibido em corpo de texto pequeno (12–14px).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03. TIPOGRAFIA & ESCALA FUNCIONAL
+         ==================================================================== -->
+    <section id="tipografia" class="scroll-mt-8 flex flex-col gap-6">
+      <div>
+        <span class="font-mono-tab text-[11px] text-[#9BA3B0]">03 // TIPOGRAFIA FUNCIONAL</span>
+        <h2 class="font-display text-2xl font-bold mt-1">Três Famílias, Papéis Estritos</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="ds-glass p-5 flex flex-col gap-2">
+          <span class="ds-badge ds-badge-solid">DISPLAY &amp; IMPACTO</span>
+          <div class="font-display text-3xl font-bold mt-2">Space Grotesk</div>
+          <p class="text-xs text-[#9BA3B0]">Títulos de página, nomes de decks e números âncora (ex: Win Rate 58.3% no Hero).</p>
+          <div class="font-display text-4xl font-bold tracking-tight mt-3 pt-3 border-t border-[rgba(236,238,242,0.08)]">58.3% <span class="text-sm font-normal text-[#9BA3B0]">v4</span></div>
+        </div>
+
+        <div class="ds-glass p-5 flex flex-col gap-2">
+          <span class="ds-badge ds-badge-solid">INTERFACE GERAL</span>
+          <div class="text-3xl font-semibold mt-2">Inter</div>
+          <p class="text-xs text-[#9BA3B0]">Corpo de texto, botões, rótulos, mensagens prescritivas e formulários de entrada.</p>
+          <div class="text-sm text-[#ECEEF2] mt-3 pt-3 border-t border-[rgba(236,238,242,0.08)]">60% em loja vs. 35% em regional indica lacuna de preparação ao meta.</div>
+        </div>
+
+        <div class="ds-glass p-5 flex flex-col gap-2">
+          <span class="ds-badge ds-badge-warn">DADOS · TABULAR-NUMS</span>
+          <div class="font-mono-tab text-2xl font-semibold mt-2">JetBrains Mono</div>
+          <p class="text-xs text-[#9BA3B0]">Obrigatória em códigos de cartas, amostras (<span class="text-[#ECEEF2]">n=36</span>), placares e tabelas de matchups.</p>
+          <div class="mt-3 pt-3 border-t border-[rgba(236,238,242,0.08)] font-mono-tab text-xs flex flex-col gap-1 text-[#ECEEF2]">
+            <div class="flex justify-between"><span>OP01-016 · Nami</span><span>4/4 · 62.5%</span></div>
+            <div class="flex justify-between"><span>OP05-098 · Enel</span><span>1/4 · 41.0%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela da Escala Tipográfica -->
+      <div class="ds-glass p-5 overflow-x-auto">
+        <h3 class="font-display font-semibold text-base mb-3">Escala Tipográfica</h3>
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[rgba(236,238,242,0.12)] font-mono-tab text-[10px] uppercase text-[#9BA3B0]">
+              <th class="py-2 pr-4">Token</th>
+              <th class="py-2 pr-4">Exemplo</th>
+              <th class="py-2 pr-4">Família</th>
+              <th class="py-2 pr-4">px / rem</th>
+              <th class="py-2">Line-Height / Peso</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[rgba(236,238,242,0.06)]">
+            <tr>
+              <td class="py-3 pr-4 font-mono-tab text-[#9BA3B0]">type.hero</td>
+              <td class="py-3 pr-4 font-display text-3xl font-bold leading-none">58.3%</td>
+              <td class="py-3 pr-4">Space Grotesk</td>
+              <td class="py-3 pr-4 font-mono-tab">54px / 3.375rem</td>
+              <td class="py-3 font-mono-tab text-[#9BA3B0]">1.0 · 700</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-mono-tab text-[#9BA3B0]">type.h1</td>
+              <td class="py-3 pr-4 font-display text-xl font-bold">Meus Decks</td>
+              <td class="py-3 pr-4">Space Grotesk</td>
+              <td class="py-3 pr-4 font-mono-tab">22px / 1.375rem</td>
+              <td class="py-3 font-mono-tab text-[#9BA3B0]">1.2 · 700</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-mono-tab text-[#9BA3B0]">type.h2</td>
+              <td class="py-3 pr-4 font-display text-base font-semibold">Matchups &amp; Delta</td>
+              <td class="py-3 pr-4">Space Grotesk</td>
+              <td class="py-3 pr-4 font-mono-tab">16px / 1.0rem</td>
+              <td class="py-3 font-mono-tab text-[#9BA3B0]">1.3 · 600</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-mono-tab text-[#9BA3B0]">type.body</td>
+              <td class="py-3 pr-4 text-sm">Registrar partida em menos de 30 segundos.</td>
+              <td class="py-3 pr-4">Inter</td>
+              <td class="py-3 pr-4 font-mono-tab">14px / 0.875rem</td>
+              <td class="py-3 font-mono-tab text-[#9BA3B0]">1.5 · 400/500</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-mono-tab text-[#9BA3B0]">type.mono.data</td>
+              <td class="py-3 pr-4 font-mono-tab text-xs">n=36 · IC 95% · 21V / 15D</td>
+              <td class="py-3 pr-4">JetBrains Mono</td>
+              <td class="py-3 pr-4 font-mono-tab">12px / 0.75rem</td>
+              <td class="py-3 font-mono-tab text-[#9BA3B0]">1.4 · 500</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-mono-tab text-[#9BA3B0]">type.mono.micro</td>
+              <td class="py-3 pr-4 font-mono-tab text-[11px] uppercase tracking-wider text-[#9BA3B0]">LEADER · ST01-001</td>
+              <td class="py-3 pr-4">JetBrains Mono</td>
+              <td class="py-3 pr-4 font-mono-tab">11px / 0.6875rem</td>
+              <td class="py-3 font-mono-tab text-[#9BA3B0]">1.3 · 500</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04. ESPAÇAMENTO, FORMA & SUPERFÍCIES
+         ==================================================================== -->
+    <section id="espacamento" class="scroll-mt-8 flex flex-col gap-6">
+      <div>
+        <span class="font-mono-tab text-[11px] text-[#9BA3B0]">04 // GEOMETRIA &amp; CAMADAS</span>
+        <h2 class="font-display text-2xl font-bold mt-1">Grid de 4px, Raios e Tratamento de Superfícies</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Escala de Espaçamento -->
+        <div class="ds-glass p-5 flex flex-col gap-3">
+          <h3 class="font-display font-semibold text-base">Escala de Espaçamento (Base 4px)</h3>
+          <div class="flex flex-col gap-2.5" id="spacingList"></div>
+        </div>
+
+        <!-- Superfícies e Texturas -->
+        <div class="ds-glass p-5 flex flex-col gap-3">
+          <h3 class="font-display font-semibold text-base">Superfícies, Bordas e Texturas</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-[10px] bg-[#0A0C10] border border-[rgba(236,238,242,0.14)]">
+              <div class="font-mono-tab text-[11px] text-[#ECEEF2]">Void + Hairline</div>
+              <div class="font-mono-tab text-[10px] text-[#727A88] mt-1">1px rgba(236,238,242,0.14)</div>
+            </div>
+            <div class="p-3.5 ds-glass">
+              <div class="font-mono-tab text-[11px] text-[#ECEEF2]">Glass Panel</div>
+              <div class="font-mono-tab text-[10px] text-[#9BA3B0] mt-1">blur(12px) · radius-lg 14px</div>
+            </div>
+            <div class="p-3.5 ds-card-warn">
+              <div class="font-mono-tab text-[11px] text-[#ECEEF2]">Alerta / Contestação</div>
+              <div class="font-mono-tab text-[10px] text-[#9BA3B0] mt-1">1px dashed #C2571B</div>
+            </div>
+            <div class="p-3.5 ds-hatched">
+              <div class="font-mono-tab text-[11px] text-[#ECEEF2]">Amostra Insuficiente</div>
+              <div class="font-mono-tab text-[10px] text-[#9BA3B0] mt-1">Hachura 135deg neutra</div>
+            </div>
+          </div>
+
+          <div class="pt-3 mt-1 border-t border-[rgba(236,238,242,0.08)] flex flex-wrap gap-3">
+            <div class="flex items-center gap-2"><span class="w-7 h-7 border border-[rgba(236,238,242,0.28)] bg-[#181C26]" style="border-radius:6px;"></span><span class="font-mono-tab text-[11px] text-[#9BA3B0]">sm · 6px</span></div>
+            <div class="flex items-center gap-2"><span class="w-7 h-7 border border-[rgba(236,238,242,0.28)] bg-[#181C26]" style="border-radius:10px;"></span><span class="font-mono-tab text-[11px] text-[#9BA3B0]">md · 10px</span></div>
+            <div class="flex items-center gap-2"><span class="w-7 h-7 border border-[rgba(236,238,242,0.28)] bg-[#181C26]" style="border-radius:14px;"></span><span class="font-mono-tab text-[11px] text-[#9BA3B0]">lg · 14px</span></div>
+            <div class="flex items-center gap-2"><span class="w-10 h-7 border border-[rgba(236,238,242,0.28)] bg-[#181C26]" style="border-radius:999px;"></span><span class="font-mono-tab text-[11px] text-[#9BA3B0]">pill · 999px</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05. BIBLIOTECA INTERATIVA DE COMPONENTES
+         ==================================================================== -->
+    <section id="componentes" class="scroll-mt-8 flex flex-col gap-6">
+      <div>
+        <span class="font-mono-tab text-[11px] text-[#9BA3B0]">05 // BIBLIOTECA DE COMPONENTES</span>
+        <h2 class="font-display text-2xl font-bold mt-1">Peças Canônicas Interativas</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <!-- A. Botões & Ações -->
+        <div class="ds-glass p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-semibold text-base">Botões &amp; FAB</h3>
+            <span class="font-mono-tab text-[11px] text-[#9BA3B0]">Variantes + Estados</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" class="ds-btn ds-btn-primary ds-btn-md" id="demoSnackBtn">Primário (Testar Snackbar)</button>
+            <button type="button" class="ds-btn ds-btn-secondary ds-btn-md">Secundário</button>
+            <button type="button" class="ds-btn ds-btn-ghost ds-btn-md">Ghost</button>
+            <button type="button" class="ds-btn ds-btn-danger ds-btn-md">Destrutivo</button>
+            <button type="button" class="ds-btn ds-btn-primary ds-btn-md" disabled>Desabilitado</button>
+          </div>
+          <div class="pt-3 border-t border-[rgba(236,238,242,0.08)] flex flex-wrap items-center gap-3">
+            <button type="button" class="ds-btn ds-btn-primary ds-btn-sm">SM</button>
+            <button type="button" class="ds-btn ds-btn-primary ds-btn-md">MD (Padrão)</button>
+            <button type="button" class="ds-btn ds-btn-primary ds-btn-lg">LG (CTA)</button>
+            <button type="button" class="w-12 h-12 rounded-full bg-[#C2571B] hover:bg-[#D96827] text-[#ECEEF2] flex items-center justify-center shadow-[0_4px_18px_rgba(194,87,27,0.35)] ml-auto" title="FAB Central Mobile" aria-label="FAB Registrar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- B. Badges, Resultado & 4 Estados de Amigo -->
+        <div class="ds-glass p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-semibold text-base">Badges &amp; Semântica de Partida</h3>
+            <span class="font-mono-tab text-[11px] text-[#9BA3B0]">Sem verde/vermelho</span>
+          </div>
+          <div>
+            <div class="font-mono-tab text-[10px] uppercase text-[#9BA3B0] mb-2">Resultado de Partida</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="ds-res ds-res-win">▲ Vitória</span>
+              <span class="ds-res ds-res-loss">▼ Derrota</span>
+              <span class="ds-badge ds-badge-solid">Legal</span>
+              <span class="ds-badge ds-badge-warn">Ban List 2026</span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[rgba(236,238,242,0.08)]">
+            <div class="font-mono-tab text-[10px] uppercase text-[#9BA3B0] mb-2">4 Estados de Confirmação Mútua (Amigos)</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="ds-badge ds-badge-warn">Pendente (72h)</span>
+              <span class="ds-badge ds-badge-solid">Confirmado</span>
+              <span class="ds-badge ds-badge-solid">Decurso 72h</span>
+              <span class="ds-badge ds-badge-warn">Contestado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. Formulários, Chips & Seletor de Escopo -->
+        <div class="ds-glass p-5 flex flex-col gap-4">
+          <h3 class="font-display font-semibold text-base">Inputs, Força de Senha &amp; Filtros</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="font-mono-tab text-[10px] uppercase text-[#9BA3B0] block mb-1" for="dsDemoSearch">Busca de Carta</label>
+              <input id="dsDemoSearch" class="ds-input" placeholder="Ex: OP01-016 Nami">
+            </div>
+            <div>
+              <label class="font-mono-tab text-[10px] uppercase text-[#9BA3B0] block mb-1" for="dsDemoPass">Teste Força de Senha</label>
+              <input id="dsDemoPass" type="password" class="ds-input" placeholder="Digite para testar...">
+              <div class="grid grid-cols-3 gap-1.5 mt-2" id="dsStrengthBars">
+                <span class="h-1.5 rounded bg-[rgba(236,238,242,0.1)]"></span>
+                <span class="h-1.5 rounded bg-[rgba(236,238,242,0.1)]"></span>
+                <span class="h-1.5 rounded bg-[rgba(236,238,242,0.1)]"></span>
+              </div>
+            </div>
+          </div>
+          <div class="border-l-2 border-[#C2571B] pl-2.5 font-mono-tab text-[11px] text-[#ECEEF2]">
+            Erro inline: nunca usar modal para validação de campo.
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-[rgba(236,238,242,0.08)]" id="demoChips">
+            <button type="button" class="ds-chip" aria-pressed="true">Todas</button>
+            <button type="button" class="ds-chip" aria-pressed="false">Vermelho</button>
+            <button type="button" class="ds-chip" aria-pressed="false">Verde</button>
+            <button type="button" class="ds-chip" aria-pressed="false">Amarelo</button>
+            <button type="button" class="ds-chip" aria-pressed="false">Azul</button>
+          </div>
+        </div>
+
+        <!-- D. Cards de Domínio (Deck + Amostra Insuficiente + Heatmap) -->
+        <div class="ds-glass p-5 flex flex-col gap-4">
+          <h3 class="font-display font-semibold text-base">Padrões de Domínio (OPTCG)</h3>
+
+          <!-- Card de Deck com Proporção 63:88 -->
+          <div class="ds-card p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://www.optcgapi.com/media/static/Card_Images/ST01-001.jpg" alt="ST01-001 Luffy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://placehold.co/88x124/12151C/9BA3B0?text=ST01-001';" class="w-11 h-[62px] object-cover rounded border border-[rgba(236,238,242,0.28)] shrink-0">
+              <div class="min-w-0">
+                <div class="font-display font-semibold text-sm">Luffy Vermelho <span class="font-mono-tab text-[11px] text-[#9BA3B0]">v4</span></div>
+                <div class="font-mono-tab text-[11px] text-[#9BA3B0]">ST01-001 · Vermelho</div>
+                <div class="font-display text-lg font-bold mt-0.5">58.3% <span class="font-mono-tab text-[11px] font-normal text-[#9BA3B0]">n=36</span></div>
+              </div>
+            </div>
+            <span class="ds-badge ds-badge-solid">Legal</span>
+          </div>
+
+          <!-- Mini Heatmap Neutro + Hachura -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono-tab text-[10px] uppercase text-[#9BA3B0]">Heatmap Neutro (Escala Monocromática)</span>
+              <span class="font-mono-tab text-[10px] text-[#727A88]">hachura = sem dados</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <div class="hm-cell bg-[rgba(236,238,242,0.22)] border-[rgba(236,238,242,0.28)] text-[#ECEEF2]">62%</div>
+              <div class="hm-cell bg-[rgba(236,238,242,0.10)] text-[#ECEEF2]">50%</div>
+              <div class="hm-cell bg-[rgba(114,122,136,0.14)] text-[#9BA3B0]">41%</div>
+              <div class="hm-cell ds-hatched text-[#727A88]">—</div>
+            </div>
+          </div>
+
+          <!-- Bloco Prescritivo -->
+          <div class="p-3 rounded-md border-l-2 border-[#C2571B] bg-[rgba(194,87,27,0.08)] text-xs">
+            <span class="font-mono-tab text-[10px] uppercase text-[#9BA3B0] block mb-0.5">Feedback Prescritivo</span>
+            Contra Enel, você perde 68% começando em segundo (n=11). Considere ajustar tech cards de curva 2.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06. ESTADOS TRANSVERSAIS (PRIMEIRA CLASSE)
+         ==================================================================== -->
+    <section id="estados" class="scroll-mt-8 flex flex-col gap-6">
+      <div>
+        <span class="font-mono-tab text-[11px] text-[#9BA3B0]">06 // ESTADOS TRANSVERSAIS</span>
+        <h2 class="font-display text-2xl font-bold mt-1">Seis Estados Obrigatórios em Todas as Telas</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 1. Vazio -->
+        <div class="ds-card p-4 flex flex-col gap-2.5">
+          <span class="ds-badge ds-badge-solid">1. VAZIO</span>
+          <div class="font-display font-semibold text-sm">Biblioteca Vazia</div>
+          <p class="text-xs text-[#9BA3B0]">Explica valor concreto e oferece apenas uma ação primária em destaque.</p>
+          <button type="button" class="ds-btn ds-btn-primary ds-btn-sm mt-auto w-fit">Montar primeiro deck</button>
+        </div>
+
+        <!-- 2. Carregando (Skeleton) -->
+        <div class="ds-card p-4 flex flex-col gap-2.5">
+          <span class="ds-badge ds-badge-solid">2. CARREGANDO (SKELETON)</span>
+          <div class="flex items-center gap-3 mt-1">
+            <div class="ds-skeleton w-10 h-14 shrink-0"></div>
+            <div class="flex-1 flex flex-col gap-2">
+              <div class="ds-skeleton h-3.5 w-3/4"></div>
+              <div class="ds-skeleton h-2.5 w-1/2"></div>
+            </div>
+          </div>
+          <p class="text-[11px] font-mono-tab text-[#727A88] mt-auto">Nunca usar spinner de tela cheia.</p>
+        </div>
+
+        <!-- 3. Offline -->
+        <div class="ds-card-warn p-4 flex flex-col gap-2.5">
+          <span class="ds-badge ds-badge-warn">3. OFFLINE</span>
+          <div class="font-mono-tab text-xs text-[#ECEEF2]">Sem internet · 2 registros na fila</div>
+          <p class="text-xs text-[#9BA3B0]">Banner discreto permanente. Dados locais permanecem visíveis e editáveis.</p>
+        </div>
+
+        <!-- 4. Erro de Rede -->
+        <div class="ds-card p-4 flex flex-col gap-2.5">
+          <span class="ds-badge ds-badge-warn">4. ERRO DE REDE</span>
+          <div class="border-l-2 border-[#C2571B] pl-2.5 text-xs text-[#ECEEF2]">Não foi possível sincronizar agora.</div>
+          <button type="button" class="ds-btn ds-btn-secondary ds-btn-sm mt-auto w-fit">Tentar novamente</button>
+        </div>
+
+        <!-- 5. Conflito de Sincronização -->
+        <div class="ds-card p-4 flex flex-col gap-2.5">
+          <span class="ds-badge ds-badge-warn">5. CONFLITO (DIFF)</span>
+          <div class="grid grid-cols-2 gap-2 font-mono-tab text-[11px]">
+            <div class="p-2 rounded bg-[#0A0C10] border border-[rgba(236,238,242,0.12)]">Aparelho: 24</div>
+            <div class="p-2 rounded bg-[#0A0C10] border border-[rgba(236,238,242,0.12)]">Nuvem: 17</div>
+          </div>
+          <p class="text-[11px] text-[#9BA3B0] mt-auto">Escolha explícita. Nunca sobrescrever em silêncio.</p>
+        </div>
+
+        <!-- 6. Dados Insuficientes -->
+        <div class="ds-hatched p-4 flex flex-col gap-2.5">
+          <span class="ds-badge ds-badge-solid">6. DADOS INSUFICIENTES</span>
+          <div class="font-display font-semibold text-sm">Faltam 7 partidas</div>
+          <div class="w-full h-1.5 rounded-full bg-[rgba(236,238,242,0.1)] overflow-hidden">
+            <div class="h-full bg-[#C2571B]" style="width:30%;"></div>
+          </div>
+          <p class="text-[11px] font-mono-tab text-[#9BA3B0] mt-auto">n=3/10 · Nunca exibir percentual falso.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07. EXPORTAÇÃO DE TOKENS (CSS VARIABLES & STYLE DICTIONARY JSON)
+         ==================================================================== -->
+    <section id="exportacao" class="scroll-mt-8 flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="font-mono-tab text-[11px] text-[#9BA3B0]">07 // HANDOFF DE ENGENHARIA</span>
+          <h2 class="font-display text-2xl font-bold mt-1">Exportação Pronta para Código</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="inline-flex bg-[#12151C] border border-[rgba(236,238,242,0.14)] rounded-md p-1 gap-1">
+            <button type="button" class="ds-btn ds-btn-sm ds-btn-secondary" id="tabCss" aria-pressed="true">tokens.css</button>
+            <button type="button" class="ds-btn ds-btn-sm ds-btn-ghost" id="tabJson" aria-pressed="false">tokens.json</button>
+          </div>
+          <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" id="btnCopyExport">Copiar Código</button>
+        </div>
+      </div>
+
+      <pre class="ds-glass p-5 font-mono-tab text-xs text-[#ECEEF2] overflow-x-auto leading-relaxed max-h-[420px]" id="exportCode"></pre>
+    </section>
+
+  </main>
+</div>
+
+<!-- SNACKBAR INTERATIVO -->
+<div class="ds-snackbar" id="dsSnackbar" role="status" aria-live="polite">
+  <span class="text-xs font-medium" id="dsSnackText">Copiado</span>
+  <button type="button" class="font-mono-tab text-xs font-semibold underline decoration-[#C2571B] underline-offset-4" id="dsSnackAction" hidden>Desfazer</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ========================================================================
+     1. DADOS CANÔNICOS DO DESIGN SYSTEM
+     ======================================================================== */
+  var PRIMITIVES = [
+    { token: "--ds-black-950", name: "Space Black · Void", hex: "#0A0C10", group: "70% Base" },
+    { token: "--ds-black-900", name: "Space Black · Input", hex: "#0D1016", group: "70% Base" },
+    { token: "--ds-black-850", name: "Space Black · Surface", hex: "#12151C", group: "70% Base" },
+    { token: "--ds-black-800", name: "Space Black · Elevated", hex: "#181C26", group: "70% Base" },
+    { token: "--ds-white-100", name: "Mellow White · Primary", hex: "#ECEEF2", group: "22% Ink" },
+    { token: "--ds-white-400", name: "Mellow White · Secondary", hex: "#9BA3B0", group: "22% Ink" },
+    { token: "--ds-white-600", name: "Mellow White · Loss/Muted", hex: "#727A88", group: "22% Ink" },
+    { token: "--ds-white-a14", name: "Hairline Border (14%)", hex: "rgba(236, 238, 242, 0.14)", group: "22% Ink" },
+    { token: "--ds-orange-500", name: "Burnt Orange · Default", hex: "#C2571B", group: "8% Accent" },
+    { token: "--ds-orange-400", name: "Burnt Orange · Hover", hex: "#D96827", group: "8% Accent" },
+    { token: "--ds-orange-glow", name: "Burnt Orange · Glow", hex: "rgba(194, 87, 27, 0.28)", group: "8% Accent" },
+    { token: "--ds-orange-tint", name: "Burnt Orange · Tint", hex: "rgba(194, 87, 27, 0.12)", group: "8% Accent" }
+  ];
+
+  var SEMANTICS = [
+    { sem: "color.bg.void",       prim: "--ds-black-950",  use: "Fundo raiz do app e modais" },
+    { sem: "color.bg.surface",    prim: "--ds-black-850",  use: "Cards de deck, torneio e listas" },
+    { sem: "color.bg.elevated",   prim: "--ds-black-800",  use: "Abas ativas, snackbar, hover" },
+    { sem: "color.text.primary",  prim: "--ds-white-100",  use: "Títulos, números, vitória (▲)" },
+    { sem: "color.text.secondary",prim: "--ds-white-400",  use: "Metadados, labels, amostra n" },
+    { sem: "color.text.loss",     prim: "--ds-white-600",  use: "Derrota (▼), células sem foco" },
+    { sem: "color.border.hairline",prim:"--ds-white-a14",  use: "Borda 1px de todos os painéis" },
+    { sem: "color.accent.default",prim: "--ds-orange-500", use: "CTA primário, FAB, barra de progresso" },
+    { sem: "color.accent.warn",   prim: "--ds-orange-500", use: "Borda 1px dashed em pendências" }
+  ];
+
+  var WCAG_CHECKS = [
+    { label: "Mellow White (#ECEEF2)", color: "#ECEEF2", ratio: "17.6:1", grade: "AAA", ok: true,  note: "Corpo, títulos, dados e vitória" },
+    { label: "Secondary (#9BA3B0)",    color: "#9BA3B0", ratio: "7.8:1",  grade: "AAA", ok: true,  note: "Subtítulos, chips e labels mono" },
+    { label: "Loss / Muted (#727A88)", color: "#727A88", ratio: "4.6:1",  grade: "AA",  ok: true,  note: "Derrota (com ícone ▼ + rótulo)" },
+    { label: "Burnt Orange (#C2571B)", color: "#C2571B", ratio: "4.4:1",  grade: "AA Large", ok: false, note: "Texto só ≥ 18px semibold; ícones OK" }
+  ];
+
+  var SPACING = [
+    { token: "space.1", px: 4,  use: "Micro gaps entre badges e ícones" },
+    { token: "space.2", px: 8,  use: "Gap padrão entre chips e ações" },
+    { token: "space.3", px: 12, use: "Padding interno compacto e listas" },
+    { token: "space.4", px: 16, use: "Padding padrão de cards e margem mobile" },
+    { token: "space.5", px: 20, use: "Padding de painéis glass e modais" },
+    { token: "space.6", px: 24, use: "Separação entre seções da tela" },
+    { token: "space.8", px: 32, use: "Grid técnico de fundo e margem desktop" }
+  ];
+
+  var CSS_EXPORT = [
+    ":root {",
+    "  /* Primitives — Space Black (70%) */",
+    "  --ds-black-950: #0A0C10;",
+    "  --ds-black-900: #0D1016;",
+    "  --ds-black-850: #12151C;",
+    "  --ds-black-800: #181C26;",
+    "  --ds-black-glass: rgba(18, 21, 28, 0.78);",
+    "",
+    "  /* Primitives — Mellow White (22%) */",
+    "  --ds-white-100: #ECEEF2;",
+    "  --ds-white-400: #9BA3B0;",
+    "  --ds-white-600: #727A88;",
+    "  --ds-white-a28: rgba(236, 238, 242, 0.28);",
+    "  --ds-white-a14: rgba(236, 238, 242, 0.14);",
+    "  --ds-white-a08: rgba(236, 238, 242, 0.08);",
+    "",
+    "  /* Primitives — Burnt Orange (<= 8%) */",
+    "  --ds-orange-500: #C2571B;",
+    "  --ds-orange-400: #D96827;",
+    "  --ds-orange-glow: rgba(194, 87, 27, 0.28);",
+    "  --ds-orange-tint: rgba(194, 87, 27, 0.12);",
+    "",
+    "  /* Semantic Tokens */",
+    "  --color-bg-void: var(--ds-black-950);",
+    "  --color-bg-surface: var(--ds-black-850);",
+    "  --color-bg-elevated: var(--ds-black-800);",
+    "  --color-text-primary: var(--ds-white-100);",
+    "  --color-text-secondary: var(--ds-white-400);",
+    "  --color-text-loss: var(--ds-white-600);",
+    "  --color-border-hairline: var(--ds-white-a14);",
+    "  --color-accent-default: var(--ds-orange-500);",
+    "  --color-accent-hover: var(--ds-orange-400);",
+    "",
+    "  /* Typography & Radii */",
+    "  --font-display: 'Space Grotesk', system-ui, sans-serif;",
+    "  --font-ui: 'Inter', system-ui, sans-serif;",
+    "  --font-mono: 'JetBrains Mono', ui-monospace, monospace;",
+    "  --radius-sm: 6px;",
+    "  --radius-md: 10px;",
+    "  --radius-lg: 14px;",
+    "  --radius-pill: 999px;",
+    "}"
+  ].join("\n");
+
+  var JSON_EXPORT = JSON.stringify({
+    color: {
+      primitive: {
+        spaceBlack: { 950: { value: "#0A0C10" }, 900: { value: "#0D1016" }, 850: { value: "#12151C" }, 800: { value: "#181C26" } },
+        mellowWhite: { 100: { value: "#ECEEF2" }, 400: { value: "#9BA3B0" }, 600: { value: "#727A88" } },
+        burntOrange: { 500: { value: "#C2571B" }, 400: { value: "#D96827" } }
+      },
+      semantic: {
+        bg: { void: { value: "{color.primitive.spaceBlack.950}" }, surface: { value: "{color.primitive.spaceBlack.850}" }, elevated: { value: "{color.primitive.spaceBlack.800}" } },
+        text: { primary: { value: "{color.primitive.mellowWhite.100}" }, secondary: { value: "{color.primitive.mellowWhite.400}" }, loss: { value: "{color.primitive.mellowWhite.600}" } },
+        accent: { default: { value: "{color.primitive.burntOrange.500}" }, hover: { value: "{color.primitive.burntOrange.400}" } }
+      }
+    },
+    typography: {
+      fontFamily: { display: { value: "Space Grotesk" }, ui: { value: "Inter" }, mono: { value: "JetBrains Mono" } },
+      numericVariant: { value: "tabular-nums" }
+    },
+    radius: { sm: { value: "6px" }, md: { value: "10px" }, lg: { value: "14px" }, pill: { value: "999px" } }
+  }, null, 2);
+
+  /* ========================================================================
+     2. HELPERS (SNACKBAR & CLIPBOARD SEGURO PARA IFRAME)
+     ======================================================================== */
+  var snackTimer = null;
+  function showSnack(msg, withUndo) {
+    var sb = document.getElementById("dsSnackbar");
+    var txt = document.getElementById("dsSnackText");
+    var act = document.getElementById("dsSnackAction");
+    txt.textContent = msg;
+    act.hidden = !withUndo;
+    sb.classList.add("visible");
+    clearTimeout(snackTimer);
+    snackTimer = setTimeout(function () { sb.classList.remove("visible"); }, 4500);
+  }
+
+  function copyText(value, label) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = value;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showSnack("Copiado: " + (label || value));
+    } catch (e) {
+      showSnack("Não foi possível copiar automaticamente");
+    }
+  }
+
+  /* ========================================================================
+     3. RENDERIZAÇÃO DAS SEÇÕES DINÂMICAS
+     ======================================================================== */
+  function renderSwatches() {
+    var grid = document.getElementById("swatchGrid");
+    grid.innerHTML = PRIMITIVES.map(function (p) {
+      return (
+        '<button type="button" class="ds-card p-3 text-left hover:border-[rgba(236,238,242,0.3)] transition flex flex-col gap-2" data-copy="' + p.hex + '" data-label="' + p.token + '">' +
+          '<div class="w-full h-12 rounded border border-[rgba(236,238,242,0.16)]" style="background:' + p.hex + ';"></div>' +
+          '<div>' +
+            '<div class="font-display text-xs font-semibold text-[#ECEEF2]">' + p.name + '</div>' +
+            '<div class="font-mono-tab text-[11px] text-[#9BA3B0] mt-0.5">' + p.hex + '</div>' +
+            '<div class="font-mono-tab text-[10px] text-[#727A88]">' + p.token + '</div>' +
+          '</div>' +
+        '</button>'
+      );
+    }).join("");
+
+    grid.querySelectorAll("[data-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label"));
+      });
+    });
+  }
+
+  function renderSemantics() {
+    var tbody = document.getElementById("semanticTableBody");
+    tbody.innerHTML = SEMANTICS.map(function (s) {
+      return (
+        '<tr>' +
+          '<td class="py-2.5 pr-3 font-mono-tab text-[#ECEEF2]">' + s.sem + '</td>' +
+          '<td class="py-2.5 pr-3 font-mono-tab text-[#9BA3B0]">' + s.prim + '</td>' +
+          '<td class="py-2.5 text-[#9BA3B0]">' + s.use + '</td>' +
+        '</tr>'
+      );
+    }).join("");
+  }
+
+  function renderWcag() {
+    var box = document.getElementById("wcagList");
+    box.innerHTML = WCAG_CHECKS.map(function (w) {
+      return (
+        '<div class="p-3 rounded-md bg-[#0A0C10] border border-[rgba(236,238,242,0.12)] flex items-center justify-between gap-3">' +
+          '<div>' +
+            '<div class="font-semibold text-sm" style="color:' + w.color + ';">' + w.label + '</div>' +
+            '<div class="text-[11px] text-[#9BA3B0] mt-0.5">' + w.note + '</div>' +
+          '</div>' +
+          '<div class="text-right shrink-0">' +
+            '<div class="font-mono-tab text-xs font-semibold text-[#ECEEF2]">' + w.ratio + '</div>' +
+            '<span class="ds-badge ' + (w.ok ? 'ds-badge-solid' : 'ds-badge-warn') + ' mt-1">' + w.grade + '</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  function renderSpacing() {
+    var list = document.getElementById("spacingList");
+    list.innerHTML = SPACING.map(function (sp) {
+      return (
+        '<div class="flex items-center gap-3">' +
+          '<span class="font-mono-tab text-xs text-[#ECEEF2] w-16 shrink-0">' + sp.token + '</span>' +
+          '<span class="font-mono-tab text-[11px] text-[#9BA3B0] w-10 shrink-0">' + sp.px + 'px</span>' +
+          '<div class="h-3 rounded bg-[#C2571B] shrink-0" style="width:' + (sp.px * 3) + 'px;"></div>' +
+          '<span class="text-xs text-[#9BA3B0] truncate">' + sp.use + '</span>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  /* ========================================================================
+     4. INTERATIVIDADE DOS COMPONENTES E EXPORTAÇÃO
+     ======================================================================== */
+  var activeExport = "css";
+  function renderExport() {
+    document.getElementById("exportCode").textContent = activeExport === "css" ? CSS_EXPORT : JSON_EXPORT;
+    var tCss = document.getElementById("tabCss");
+    var tJson = document.getElementById("tabJson");
+    tCss.className = "ds-btn ds-btn-sm " + (activeExport === "css" ? "ds-btn-secondary" : "ds-btn-ghost");
+    tJson.className = "ds-btn ds-btn-sm " + (activeExport === "json" ? "ds-btn-secondary" : "ds-btn-ghost");
+  }
+
+  function init() {
+    renderSwatches();
+    renderSemantics();
+    renderWcag();
+    renderSpacing();
+    renderExport();
+
+    /* Snackbar Demo */
+    document.getElementById("demoSnackBtn").addEventListener("click", function () {
+      showSnack("Salvo · Partida registrada em 19s", true);
+    });
+    document.getElementById("dsSnackAction").addEventListener("click", function () {
+      showSnack("Ação desfeita com sucesso", false);
+    });
+
+    /* Chips interativos */
+    var chips = document.querySelectorAll("#demoChips .ds-chip");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        chip.setAttribute("aria-pressed", "true");
+      });
+    });
+
+    /* Medidor de força de senha */
+    var passInp = document.getElementById("dsDemoPass");
+    var segs = document.querySelectorAll("#dsStrengthBars span");
+    passInp.addEventListener("input", function () {
+      var v = passInp.value;
+      var score = 0;
+      if (v.length >= 6) score += 1;
+      if (v.length >= 8 && /[0-9]/.test(v)) score += 1;
+      if (v.length >= 10 && /[A-Z]/.test(v) && /[^A-Za-z0-9]/.test(v)) score += 1;
+      if (v.length > 0 && score === 0) score = 1;
+      segs.forEach(function (s, idx) {
+        s.style.background = idx < score
+          ? (score === 3 ? "#ECEEF2" : "#C2571B")
+          : "rgba(236, 238, 242, 0.1)";
+      });
+    });
+
+    /* Export Tabs + Copy */
+    document.getElementById("tabCss").addEventListener("click", function () { activeExport = "css"; renderExport(); });
+    document.getElementById("tabJson").addEventListener("click", function () { activeExport = "json"; renderExport(); });
+    document.getElementById("btnCopyExport").addEventListener("click", function () {
+      copyText(activeExport === "css" ? CSS_EXPORT : JSON_EXPORT, activeExport === "css" ? "tokens.css" : "tokens.json");
+    });
+
+    /* Active nav highlight */
+    var navLinks = document.querySelectorAll("#dsNav .nav-link");
+    navLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.forEach(function (l) { l.classList.remove("active"); });
+        link.classList.add("active");
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
